@@ -2,6 +2,7 @@ import { usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { AppMark } from '../components/admin/AppMark';
 import { AuthShowcase } from '../components/admin/AuthShowcase';
+import { useSessionSync } from '../hooks/useSessionSync';
 
 /**
  * The layout of the auth and error pages (ui-design §4.7). Auth pages
@@ -9,8 +10,10 @@ import { AuthShowcase } from '../components/admin/AuthShowcase';
  * the right (≥ 1024px). Error pages: the same card, narrow and centered.
  */
 export function AuthLayout({ children }: { children: ReactNode }) {
-    const { app } = usePage().props;
+    const { app, auth } = usePage().props;
     const split = usePage().component.startsWith('Core::Auth/');
+
+    useSessionSync(auth.user !== null);
 
     return (
         <div className="flex min-h-dvh items-center justify-center bg-background px-4 py-8 text-foreground lg:px-8">

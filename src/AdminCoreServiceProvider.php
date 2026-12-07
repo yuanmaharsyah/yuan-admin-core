@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Yuan\AdminCore;
 
 use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Middleware\RedirectIfAuthenticated;
 use Illuminate\Console\Events\CommandFinished;
 use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Contracts\Config\Repository;
@@ -37,6 +38,7 @@ use Yuan\AdminCore\Console\ModulesClearCommand;
 use Yuan\AdminCore\Console\ModulesListCommand;
 use Yuan\AdminCore\Console\PermissionsSyncCommand;
 use Yuan\AdminCore\Console\WayfinderPaths;
+use Yuan\AdminCore\Http\HomeController;
 use Yuan\AdminCore\Http\Middleware\EnsureSuperAdmin;
 use Yuan\AdminCore\Http\Middleware\EnsureUserIsActive;
 use Yuan\AdminCore\Permissions\Level;
@@ -120,6 +122,12 @@ final class AdminCoreServiceProvider extends ServiceProvider
         $this->bootAudit();
 
         $this->bootRbac();
+
+        // A signed-in user on a guest page (login, register, two-step challenge)
+        // goes to the landing route. Laravel's default is the route named `home`,
+        // which in a project is often the public page `/`: when that page sends
+        // visitors to the login, the browser loops ("too many redirects").
+        RedirectIfAuthenticated::redirectUsing(fn (): string => HomeController::url());
 
         $this->app->booted(fn () => $this->app->make(Settings::class)->applyToConfig());
 

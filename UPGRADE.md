@@ -16,6 +16,15 @@ Run in the project root:
 
 Version-specific steps are listed below, newest first.
 
+## 2.1.0
+
+Auth fixes (see CHANGELOG). The redirect for a signed-in user on a guest page and the tab sync come with the package; the rest lives in the skeleton, which `composer update` doesn't touch. Copy from the matching `yuanmaharsyah/admin-skeleton` release:
+
+1. `app/Http/Responses/LogoutResponse.php`, and its binding in `configureResponses()` of `app/Providers/FortifyServiceProvider.php` (sign-out clears the history and goes to the login page).
+2. The `history` key of `config/inertia.php` (`encrypt` on). It needs HTTPS or localhost: a server on plain HTTP sets `INERTIA_ENCRYPT_HISTORY=false`.
+3. A project that added `$middleware->redirectUsersTo(...)` to `bootstrap/app.php` for the login loop can remove it.
+4. A test that expected logout to redirect to `/` now expects `route('login')`.
+
 ## 2.0.0
 
 The admin shell and theme change (restyle 01, see CHANGELOG). No PHP or Data changes.

@@ -11,6 +11,7 @@ import { UserMenu } from '../components/admin/UserMenu';
 import { Button } from '../components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '../components/ui/sheet';
 import { useRecordRecentPage } from '../hooks/useRecentPages';
+import { useSessionSync } from '../hooks/useSessionSync';
 import { useT } from '../lib/i18n';
 import type { ShellLinks } from '../lib/shell';
 import { activeMenu } from '../lib/shell';
@@ -45,6 +46,7 @@ export function AdminLayout({
     const paletteOpen = palette?.url === url;
 
     useRecordRecentPage(active.item ? { title: active.item.label, url } : null);
+    useSessionSync(true);
 
     const toggleSidebar = () => {
         setExpanded((open) => {
