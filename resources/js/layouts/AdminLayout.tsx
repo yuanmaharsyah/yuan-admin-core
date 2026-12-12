@@ -6,6 +6,7 @@ import { AppSidebar } from '../components/admin/AppSidebar';
 import { CommandPalette } from '../components/admin/CommandPalette';
 import { DownloadsLink } from '../components/admin/DownloadsLink';
 import { MaintenanceBanner } from '../components/admin/MaintenanceBanner';
+import { OpenWorkBell } from '../components/admin/OpenWorkBell';
 import { ThemeToggle } from '../components/admin/ThemeToggle';
 import { UserMenu } from '../components/admin/UserMenu';
 import { Button } from '../components/ui/button';
@@ -31,9 +32,12 @@ function writePanelCookie(open: boolean): void {
 export function AdminLayout({
     children,
     links,
+    work,
 }: {
     children: ReactNode;
     links: ShellLinks;
+    /** The project's `open_work` shared prop; without it there is no bell. */
+    work?: Yuan.AdminCore.Data.OpenWorkData;
 }) {
     const t = useT();
     const { props, url } = usePage();
@@ -180,6 +184,7 @@ export function AdminLayout({
                             <Search className="size-4.5" />
                         </Button>
                         <DownloadsLink href={links.downloads} />
+                        {work && <OpenWorkBell work={work} />}
                         <div className="hidden lg:block">
                             <ThemeToggle />
                         </div>

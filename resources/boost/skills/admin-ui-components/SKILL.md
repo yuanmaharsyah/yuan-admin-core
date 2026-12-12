@@ -31,6 +31,7 @@ Rules:
 - Cards: `rounded-xl border border-border bg-card p-6`. A card title is `<CardHeading title subtitle action />` (18px/500, muted subtitle, action on the right).
 - `<EmptyState icon title description action />` for an empty list, tab or Beranda.
 - `<Tabs label tabs value onChange variant />`: `underline` for the sections of a Show page, `segmented` (tabs with `icon`) for settings pages (Akun, Pengaturan).
+- `<OpenWorkBell work />`: the header bell with the list "Perlu ditindak". `AdminLayout` renders it from its `work` prop; a project only fills the `open_work` shared prop (skill `admin-customize-core`).
 - `Switch` (`@admin-core/components/ui/switch`): a bare switch; in a form use `SwitchField`.
 - `<ErrorPanel icon code title text actions />`: the body of an error or site-access page (status icon in a soft circle, large code, actions).
 - Auth pages: `<AuthCard title description onSubmit />` inside the split `AuthLayout` (the right half is `AuthShowcase`); `<AuthSocial providers />` for the reserved Google / GitHub buttons.

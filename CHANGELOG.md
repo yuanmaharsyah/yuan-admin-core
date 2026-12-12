@@ -4,6 +4,11 @@ All notable changes to `yuanmaharsyah/admin-core` are documented here. The forma
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-12
+
+### Added
+- Header bell for open work: `AdminLayout` takes an optional `work` (`OpenWorkData`: `OpenWorkItemData` with label, count, url, detail) and shows `OpenWorkBell` next to Unduhan: the sum of the counts ("99+" above 99) and the list "Perlu ditindak", refreshed on every visit and every 60s. Without `work` nothing changes. The skeleton passes the optional shared prop `open_work`; existing projects that want the bell add it to `resources/js/layouts/admin-layout.tsx` and `resources/js/types/global.d.ts` (skill `admin-customize-core`).
+
 ## [2.1.0] - 2026-12-07
 
 ### Added

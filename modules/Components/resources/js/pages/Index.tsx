@@ -18,6 +18,7 @@ import { EmptyState } from '@admin-core/components/admin/EmptyState';
 import { KanbanBoard } from '@admin-core/components/admin/KanbanBoard';
 import { ListCard } from '@admin-core/components/admin/ListCard';
 import { CurrencyField } from '@admin-core/components/admin/NumberField';
+import { OpenWorkBell } from '@admin-core/components/admin/OpenWorkBell';
 import { PageHeader } from '@admin-core/components/admin/PageHeader';
 import { SelectField } from '@admin-core/components/admin/SelectField';
 import { StatTile } from '@admin-core/components/admin/StatTile';
@@ -82,6 +83,7 @@ const SECTIONS = [
     ['grafik', 'Grafik'],
     ['grafik-lain', 'Grafik lain'],
     ['daftar', 'Daftar'],
+    ['lonceng', 'Lonceng'],
     ['tabel', 'Tabel'],
     ['dialog', 'Dialog'],
     ['kosong', 'Keadaan kosong'],
@@ -508,6 +510,38 @@ import { ChangePill } from '@admin-core/components/admin/ChangePill';
                                         },
                                     ]}
                                 />
+                            </div>
+                        </Section>
+
+                        <Section
+                            id="lonceng"
+                            title="Lonceng"
+                            text="OpenWorkBell: pekerjaan terbuka di header. AdminLayout menampilkannya hanya bila proyek membagikan prop open_work (skill admin-customize-core)."
+                            code={`import { OpenWorkBell } from '@admin-core/components/admin/OpenWorkBell';
+
+<OpenWorkBell work={{ items: [{
+    label: '2 invoice menunggu persetujuan', count: 2, detail: 'tertua 3 jam', url: invoices.url() }] }} />`}
+                        >
+                            <div className="flex gap-6">
+                                <OpenWorkBell
+                                    work={{
+                                        items: [
+                                            {
+                                                label: '2 invoice menunggu persetujuan',
+                                                count: 2,
+                                                detail: 'tertua 3 jam',
+                                                url: '#lonceng',
+                                            },
+                                            {
+                                                label: '1 pelanggan belum lengkap',
+                                                count: 1,
+                                                detail: null,
+                                                url: '#lonceng',
+                                            },
+                                        ],
+                                    }}
+                                />
+                                <OpenWorkBell work={{ items: [] }} />
                             </div>
                         </Section>
 

@@ -16,6 +16,14 @@ Run in the project root:
 
 Version-specific steps are listed below, newest first.
 
+## 2.2.0
+
+Additive (see CHANGELOG): nothing to do unless the project wants the header bell. For the bell:
+
+1. `resources/js/types/global.d.ts`: add `open_work?: Yuan.AdminCore.Data.OpenWorkData;` to `sharedPageProps`.
+2. `resources/js/layouts/admin-layout.tsx`: pass the shared prop on as `<AdminLayout work={open_work}>`.
+3. Share `open_work` from `App\Http\Middleware\HandleInertiaRequests` (skill `admin-customize-core`).
+
 ## 2.1.0
 
 Auth fixes (see CHANGELOG). The redirect for a signed-in user on a guest page and the tab sync come with the package; the rest lives in the skeleton, which `composer update` doesn't touch. Copy from the matching `yuanmaharsyah/admin-skeleton` release:
